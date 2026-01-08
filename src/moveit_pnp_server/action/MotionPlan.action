@@ -1,0 +1,11 @@
+# Goal
+int32 command_type
+geometry_msgs/Pose target_pose
+float64 grab_width
+geometry_msgs/Vector3 object_size
+---
+# Result
+int32 error_code
+---
+# Feedback
+string status

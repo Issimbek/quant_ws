@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  ros_noetic:
+    image: quant_pnp
+    container_name: ros_noetic_container
+    environment:
+      - DISPLAY=${DISPLAY}
+      - QT_X11_NO_MITSHM=1
+      - ROS_MASTER_URI=http://localhost:11311
+    volumes:
+      - .:/catkin_ws
+      - /tmp/.X11-unix:/tmp/.X11-unix:rw
+      - ${HOME}/.Xauthority:/root/.Xauthority
+    working_dir: /catkin_ws
+    command: bash
+    tty: true
+    privileged: true
+    network_mode: host
